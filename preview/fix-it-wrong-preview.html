@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix It Wrong — Output Preview (not built yet)</title>
+<style>
+  :root{
+    --ink:#e8f3f0; --muted:#9db8b2; --teal:#173f3c; --teal2:#0f2b29; --orange:#ff9a3c;
+    --yellow:#e8c33a; --tin:#7fa3a0; --danger:#ff5d47; --card:#122e2b; --line:#2b554f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a1f1d;color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;padding:24px}
+  main{max-width:1020px;margin:auto}
+  h1{font-size:30px;margin:0 0 6px} h2{margin:34px 0 10px;font-size:21px;color:var(--orange)}
+  p{color:var(--muted);max-width:72ch} .status{color:var(--yellow);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  svg{width:100%;height:auto;display:block;background:#0c2422;border-radius:10px}
+  ul{color:var(--muted);padding-left:20px} li{margin:5px 0} b{color:var(--ink)}
+  .sw{display:flex;gap:10px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:8px;background:#0c2422;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;color:var(--ink);font-size:14px}
+  .dot{width:18px;height:18px;border-radius:50%}
+  code{background:#0c2422;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#ffd9a8}
+  pre{background:#081a18;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;color:#cfe8e1;font-size:13px}
+  .warn{border-color:#7a5a1e;background:#2a2110}
+  .phone{max-width:300px;margin:auto}
+  .btn{display:block;text-align:center;border-radius:12px;padding:13px;margin:8px 0;font-weight:800;color:#101613}
+  .b1{background:var(--danger)} .b2{background:var(--yellow)} .b3{background:#5fd08a}
+  .bar{height:12px;border-radius:99px;background:#24433f;overflow:hidden}.bar i{display:block;height:100%;width:64%;background:var(--orange)}
+</style>
+</head>
+<body><main>
+<h1>Fix It Wrong — what the finished game looks like</h1>
+<p><span class="status">PREVIEW ONLY.</span> Nothing has been erased or built in Roblox Studio yet. This page is the locked visual/layout target for the installer. Values below are the design numbers the build will use.</p>
+
+<h2>1. First frame (what you see in the first 5 seconds)</h2>
+<div class="grid">
+<div class="card">
+<svg viewBox="0 0 640 360" role="img" aria-label="First-person schematic: workbench, sparking tin machine, three parts on a belt">
+  <rect width="640" height="360" fill="#12332f"/>
+  <rect x="0" y="250" width="640" height="110" fill="#1b2f2c"/>
+  <rect x="70" y="200" width="500" height="58" rx="8" fill="#6d4a2f"/>
+  <rect x="70" y="200" width="500" height="14" rx="7" fill="#8a623f"/>
+  <rect x="250" y="105" width="140" height="105" rx="18" fill="#7fa3a0"/>
+  <rect x="250" y="105" width="140" height="26" rx="13" fill="#5d7f7b"/>
+  <circle cx="295" cy="150" r="13" fill="#10201e"/><circle cx="345" cy="150" r="13" fill="#10201e"/>
+  <rect x="282" y="175" width="76" height="12" rx="6" fill="#10201e"/>
+  <rect x="308" y="82" width="24" height="26" rx="6" fill="#d8e6e2"/>
+  <path d="M320 78 L300 44 L326 40 L308 14" stroke="#ff9a3c" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <circle cx="165" cy="172" r="26" fill="#ff5d47"/><circle cx="320" cy="172" r="26" fill="#e8c33a"/><circle cx="475" cy="172" r="26" fill="#5fd08a"/>
+  <text x="165" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#141414">55</text>
+  <text x="320" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#141414">35</text>
+  <text x="475" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#141414">30</text>
+  <text x="165" y="222" text-anchor="middle" font-size="13" fill="#e8f3f0">CRACKED</text>
+  <text x="320" y="222" text-anchor="middle" font-size="13" fill="#e8f3f0">STANDARD</text>
+  <text x="475" y="222" text-anchor="middle" font-size="13" fill="#e8f3f0">CORRECT</text>
+  <rect x="90" y="24" width="460" height="18" rx="9" fill="#24433f"/><rect x="90" y="24" width="300" height="18" rx="9" fill="#ff9a3c"/>
+  <text x="320" y="332" text-anchor="middle" font-size="14" fill="#9db8b2">bench top · sparking machine · 3 parts · patience bar</text>
+</svg>
+<p>Spawn <b>at your bench</b> (no lobby). A tin machine is already sparking with one empty socket. Tap a part → it seats with a clunk and sparks.</p>
+</div>
+<div class="card phone">
+  <div style="display:flex;justify-content:space-between;font-weight:800"><span>💵 240</span><span>🔧 streak 7</span></div>
+  <p style="margin:10px 0 4px">Customer patience</p><div class="bar"><i></i></div>
+  <p style="margin:14px 0 4px">Pick a part:</p>
+  <span class="btn b1">CRACKED CORE&nbsp; +55 · may bolt!</span>
+  <span class="btn b2">STANDARD CORE&nbsp; +35 · usually safe</span>
+  <span class="btn b3">CORRECT CORE&nbsp; +30 · streak +1</span>
+  <p>Thumb-large buttons (mobile-first, one hand). No reading a tutorial: the machine, socket and 3 parts are the tutorial.</p>
+</div>
+</div>
+
+<h2>2. Map — top-down plan (one enclosed shop, no lobby)</h2>
+<div class="card">
+<svg viewBox="0 0 900 520" role="img" aria-label="Top-down plan of the repair shop with six benches">
+  <rect width="900" height="520" fill="#0f2b29"/>
+  <rect x="40" y="40" width="820" height="440" fill="#1d3a36" stroke="#e8c33a" stroke-width="6"/>
+  <!-- benches row top -->
+  <g fill="#6d4a2f"><rect x="110" y="90" width="180" height="80" rx="8"/><rect x="360" y="90" width="180" height="80" rx="8"/><rect x="610" y="90" width="180" height="80" rx="8"/></g>
+  <!-- benches row bottom -->
+  <g fill="#6d4a2f"><rect x="110" y="350" width="180" height="80" rx="8"/><rect x="360" y="350" width="180" height="80" rx="8"/><rect x="610" y="350" width="180" height="80" rx="8"/></g>
+  <g fill="#7fa3a0"><rect x="165" y="105" width="70" height="50" rx="10"/><rect x="415" y="105" width="70" height="50" rx="10"/><rect x="665" y="105" width="70" height="50" rx="10"/><rect x="165" y="365" width="70" height="50" rx="10"/><rect x="415" y="365" width="70" height="50" rx="10"/><rect x="665" y="365" width="70" height="50" rx="10"/></g>
+  <g fill="#e8f3f0" font-size="15" text-anchor="middle" font-weight="700">
+    <text x="200" y="195">BENCH 1</text><text x="450" y="195">BENCH 2</text><text x="700" y="195">BENCH 3</text>
+    <text x="200" y="345">BENCH 4</text><text x="450" y="345">BENCH 5</text><text x="700" y="345">BENCH 6</text>
+  </g>
+  <rect x="60" y="205" width="780" height="110" fill="none" stroke="#ff9a3c" stroke-dasharray="10 8" stroke-width="3"/>
+  <text x="450" y="268" text-anchor="middle" font-size="18" fill="#ff9a3c" font-weight="700">CENTRAL AISLE — escape-chase loop (cones)</text>
+  <rect x="390" y="452" width="120" height="28" rx="6" fill="#e8c33a"/>
+  <text x="450" y="471" text-anchor="middle" font-size="14" font-weight="700" fill="#141414">DOOR</text>
+  <text x="450" y="66" text-anchor="middle" font-size="14" fill="#9db8b2">parts belt on north wall · spawn pads behind each bench</text>
+</svg>
+<ul>
+  <li><b>Shell:</b> one enclosed shop, <b>72 × 44 studs</b>, walls 14 studs high, solid floor, sealed corners. No lobby — spawn pads sit behind each bench.</li>
+  <li><b>6 benches</b> (1–6 players, separate machines, no waiting for a round to fill). Each bench: timber top, machine socket, 3-part belt, lamp, spawn pad, owner NPC spot.</li>
+  <li><b>Centre aisle</b> is the chase loop: when a cracked core makes a machine bolt, it sprouts tin legs and laps the cones — tap it 3 times to recover half pay.</li>
+  <li><b>Floor:</b> dark concrete slabs with recessed joints, DiamondPlate walkway with yellow safety edges, chevron hazard paint at the door and chase corners. No bare baseplate.</li>
+  <li><b>Bounds:</b> invisible walls above the visible walls + server recovery teleport to your bench if a character leaves the shell. Scoped to the shop only.</li>
+</ul>
+</div>
+
+<h2>3. Palette, light and signature detail</h2>
+<div class="card">
+<div class="sw">
+  <span class="chip"><span class="dot" style="background:#173f3c"></span>walls #173F3C dark teal</span>
+  <span class="chip"><span class="dot" style="background:#0f2b29"></span>floor #0F2B29</span>
+  <span class="chip"><span class="dot" style="background:#ff9a3c"></span>sparks/lamps #FF9A3C (bright accent)</span>
+  <span class="chip"><span class="dot" style="background:#e8c33a"></span>safety yellow #E8C33A</span>
+  <span class="chip"><span class="dot" style="background:#7fa3a0"></span>tin machines #7FA3A0</span>
+  <span class="chip"><span class="dot" style="background:#ff5d47"></span>hazard #FF5D47</span>
+</div>
+<ul>
+  <li><b>Light:</b> ClockTime ~18.6 (dusk outside, shop glowing), GlobalShadows, restrained Ambient/OutdoorAmbient, Atmosphere, mild colour correction, low Bloom (0.3 / threshold 1.6), <code>EnvironmentSpecularScale 0.35</code>, warm bench PointLights (brightness ~0.9, shadows on).</li>
+  <li><b>Signature detail:</b> the orange spark-bolt — same shape on the bench lamps, the patience bar, the socket glow, and every UI icon.</li>
+  <li><b>Materials:</b> native PBR families only (concrete, DiamondPlate, wood, corroded/matte metal with Reflectance 0) — no chrome-glare Metal, no imported model scripts.</li>
+</ul>
+</div>
+
+<h2>4. One 60-second loop</h2>
+<div class="card"><ul>
+  <li><b>0:00</b> Spawn at bench. Machine already sparking, socket empty, patience bar full.</li>
+  <li><b>0:05</b> Tap a part (belt in world and buttons on phone do the same thing).</li>
+  <li><b>Correct:</b> machine purrs, owner pays +30, streak +1. <b>Cracked:</b> +55 — but ~45% it bolts; chase it round the cones, 3 taps recovers +27. <b>Standard:</b> +35, ~15% bolt.</li>
+  <li><b>Empty patience bar:</b> owner leaves angry, no pay, streak resets.</li>
+  <li><b>Next customer walks in.</b> Solo or six players, same loop — no round ever waits for players.</li>
+</ul></div>
+
+<h2>5. Output tree the installer creates</h2>
+<pre>Workspace/FixItWrongShop/        shell, floor, 6 benches, belts, cones, lamps
+Lighting/                        dusk + Atmosphere/Bloom/ColourCorrection
+ReplicatedStorage/FIW/           FitPart (RemoteEvent), PartDefs (ModuleScript)
+ServerScriptService/FIWServer    customer loop, payouts, chase, streaks, DataStore save
+StarterGui/FIWGui                mobile part buttons, patience bar, cash/streak
+StarterPlayer/                   spawn pads behind benches
+SoundService/                    clunk / spark / honk / bolt cues (generated tones)</pre>
+<p>Target: under ~1,500 instances total, one-thumb controls, free to enter. Optional purchase stays cosmetic only (golden-wrench skin; free recolour at 25 correct repairs). No external backend; DataStore saves cash/streak/skins only.</p>
+
+<h2>6. Before the reset (Stage 04 warning)</h2>
+<div class="card warn"><ul>
+  <li>Your attached archive (8,251 files) is a research/analysis archive — it contains <b>zero</b> <code>.rbxl/.rbxlx</code> place files, so it is <b>not</b> a backup of your Studio place.</li>
+  <li>Before running the installer in Studio: <b>File → Save to File</b> a uniquely named <code>.rbxlx</code> copy <b>outside</b> the target place, and open that copy once to verify it loads.</li>
+  <li>The installer itself re-checks at runtime: Edit mode only, not running, refuses to run twice over a completed install without a fresh reset approval, clears authored content in the listed services, verifies nothing old remains, then builds. It never publishes.</li>
+  <li>No live Roblox Studio MCP is connected in this sandbox, so final delivery is <b>one self-contained Command Bar installer (.luau)</b> you paste into Studio — not a direct-result claim.</li>
+</ul></div>
+</main></body></html>
