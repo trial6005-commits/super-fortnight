@@ -66,13 +66,19 @@ local function main()
 		return
 	end
 
-	-- Second-execution guard: never erase a completed install silently.
-	local alreadyInstalled = Workspace:FindFirstChild(CONFIG.ShopName)
+	-- Second-execution guard: never erase a COMPLETED install silently.
+	-- A partial build (crashed mid-install, no marker) does not block a
+	-- rerun: the clear step wipes it and the build starts over.
+	local existingShop = Workspace:FindFirstChild(CONFIG.ShopName)
+	local alreadyInstalled = (existingShop and existingShop:GetAttribute("FIW_InstalledVersion") ~= nil)
 		or game:GetService("ServerScriptService"):FindFirstChild("FIWServer")
 	if alreadyInstalled and not CONFIG.AllowWipeOfExistingInstall then
 		warn("[FIW] STOP: Fix It Wrong is already installed in this place.")
 		warn("[FIW] To erase it and rebuild, set CONFIG.AllowWipeOfExistingInstall = true at the top of this file, then paste again.")
 		return
+	end
+	if existingShop and not alreadyInstalled then
+		print("[FIW] Found a partial previous build (no completion marker); clearing it and rebuilding.")
 	end
 
 	-- ============ 2. CLEAR the previous authored world ============
@@ -88,8 +94,13 @@ local function main()
 	local function clearChildren(parent, keepSet)
 		for _, child in ipairs(parent:GetChildren()) do
 			if not (keepSet and keepSet[child.Name]) then
-				child.Parent = nil
-				child:Destroy()
+				-- Destroy only, pcall'd: locked template objects (Baseplate,
+				-- default Sky/effects) reject Parent=nil with noisy errors,
+				-- but Destroy removes them fine. The verify step below is
+				-- the real gate if anything survives.
+				pcall(function()
+					child:Destroy()
+				end)
 			end
 		end
 	end
@@ -165,14 +176,23 @@ local function main()
 		Glass = Enum.Material.Glass,
 		Grass = Enum.Material.Grass,
 	}
+	-- Some Studio builds lack/rename enum members; an invalid member reads
+	-- back as nil and assigning nil to Material halts the whole build.
+	-- Replace any nil entry once, up front, instead of crashing mid-build.
+	for matKey, matValue in pairs(MAT) do
+		if matValue == nil then
+			warn("[FIW] Material alias '" .. matKey .. "' is unavailable in this Studio; using SmoothPlastic instead.")
+			MAT[matKey] = Enum.Material.SmoothPlastic
+		end
+	end
 
 	local function part(parent, name, size, cf, mat, color, collide, transparency)
 		local p = Instance.new("Part")
 		p.Name = name
 		p.Size = size
 		p.CFrame = cf
-		p.Material = mat
-		p.Color = color
+		p.Material = mat or Enum.Material.SmoothPlastic
+		p.Color = color or Color3.fromRGB(255, 255, 255)
 		p.Anchored = true
 		p.CanCollide = collide ~= false
 		p.Transparency = transparency or 0
@@ -258,14 +278,18 @@ local function main()
 	atmo.Decay = Color3.fromRGB(40, 70, 66)
 	atmo.Glare = 0
 	atmo.Haze = 0.4
-	atmo.Parent = Lighting
+	pcall(function()
+		atmo.Parent = Lighting
+	end)
 
 	local bloom = Instance.new("BloomEffect")
 	bloom.Name = "ShopBloom"
 	bloom.Intensity = 0.3
 	bloom.Size = 24
 	bloom.Threshold = 1.6
-	bloom.Parent = Lighting
+	pcall(function()
+		bloom.Parent = Lighting
+	end)
 
 	local cc = Instance.new("ColorCorrectionEffect")
 	cc.Name = "ShopGrade"
@@ -273,13 +297,17 @@ local function main()
 	cc.Contrast = 0.04
 	cc.Brightness = 0
 	cc.TintColor = Color3.fromRGB(255, 240, 220)
-	cc.Parent = Lighting
+	pcall(function()
+		cc.Parent = Lighting
+	end)
 
 	local rays = Instance.new("SunRaysEffect")
 	rays.Name = "ShopRays"
 	rays.Intensity = 0.04
 	rays.Spread = 0.7
-	rays.Parent = Lighting
+	pcall(function()
+		rays.Parent = Lighting
+	end)
 
 	-- ============ 5. SHOP SHELL, FLOOR, PORCH ============
 	local Shop = Instance.new("Folder")
